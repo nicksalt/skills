@@ -1,6 +1,6 @@
 # skills
 
-The agent skills I use every day, adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills), [tstack](https://github.com/t3dotgg/tstack) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), merged down so there are fewer to remember. They work in Claude Code, Codex and T3 Code, on GitHub and Azure DevOps.
+The agent skills I use every day, adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills), [tstack](https://github.com/t3dotgg/tstack) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), merged down so there are fewer to remember. They work in Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Copilot CLI, and T3 Code, on GitHub and Azure DevOps.
 
 Start with [`docs/flows.md`](docs/flows.md) for how they chain, or run `/ask-nick`.
 
@@ -34,10 +34,18 @@ Start with [`docs/flows.md`](docs/flows.md) for how they chain, or run `/ask-nic
 
 ```bash
 git clone https://github.com/nicksalt/skills
-cd skills && ./install.sh          # or ./install.sh --dry-run first
+cd skills && ./install.sh          # or --dry-run / --check
 ```
 
-`install.sh` symlinks every skill into `~/.agents/skills/` (Codex and `npx skills`) and `~/.claude/skills/` (Claude Code), so edits in the clone are live. Anything it replaces goes to `~/.agents/skills/.trash/`.
+`install.sh` symlinks every skill into every detected agent folder on the machine:
+
+- `~/.agents/skills/` — Codex, Gemini CLI, OpenCode, Copilot CLI, and `npx skills`
+- `~/.claude/skills/` — Claude Code, plus `$CLAUDE_CONFIG_DIR`, T3 Code `claudeAgent` profiles, and `~/.claude_*` profiles
+- `~/.gemini/config/skills/` — Antigravity CLI, App, and IDE (when `~/.gemini/config` exists)
+- `~/.t3/userdata/providers/antigravity/*/config/skills/` — T3 Code's Antigravity provider (when present)
+- Any colon-separated paths in `$EXTRA_SKILL_DIRS`
+
+Edits in the clone are live immediately across every agent. After pulling changes or adding, renaming, or retiring a skill, re-run `./install.sh` (or `./install.sh --check` to verify nothing drifted). Anything it replaces goes to `~/.agents/skills/.trash/`.
 
 Without cloning: `npx skills add nicksalt/skills` (copies, no live edits).
 

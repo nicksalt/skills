@@ -1,6 +1,6 @@
 # Working in this repo
 
-This repo holds Nick's personal agent skills. Each folder under `skills/` (or `trial/`) is one skill with a `SKILL.md`; `install.sh` symlinks them into `~/.agents/skills` and `~/.claude/skills`, so an edit here is live at once.
+This repo holds Nick's personal agent skills. Each folder under `skills/` (or `trial/`) is one skill with a `SKILL.md`; `install.sh` symlinks them into `~/.agents/skills`, `~/.claude/skills` (plus extra Claude profiles), and Antigravity's `config/skills` (standalone and T3 Code), so an edit here is live at once. Run `./install.sh` after adding, renaming, or retiring a skill.
 
 - Edit skill prose by the `writing-for-agents` skill. Keep `name:` equal to the folder name.
 - Keep skills as short as possible. Every line must change what the agent does; cut the rest.
