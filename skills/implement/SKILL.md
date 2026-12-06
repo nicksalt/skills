@@ -9,9 +9,12 @@ Own the work from its current state to a PR that is ready to merge. By default, 
 
 ## Start
 
-1. If the user passed a ticket reference, fetch it from the tracker in `docs/agents/issue-tracker.md` and state its title. If the reference is ambiguous, ask.
-2. Inspect `git status` and keep unrelated changes intact. If you are on the default branch, create a branch.
-3. **Size it.**
+1. If the user passed a ticket reference, fetch it and its comments from the tracker in `docs/agents/issue-tracker.md` and state its title. If the reference is ambiguous, ask.
+   - Labelled `ready-for-agent` (per `docs/agents/triage-labels.md`): the agent brief comment is the spec; the body is context.
+   - Any other triage label means it isn't ready: ask before building.
+2. **Claim** each ticket the moment work on it starts, here or in a thread or subagent you hand it to, whether the user passed it or you filed it along the way: set it to the tracker's active state (Active, In Progress, or what the tracker doc names) and assign it to the user. Leave tickets queued for later unclaimed until their turn. Claim a ticket that isn't ready only once the user says to build it.
+3. Inspect `git status` and keep unrelated changes intact. If you are on the default branch, create a branch.
+4. **Size it.**
    - **One outcome that fits one session**: build it here (next section).
    - **A big chunk** (many steps that can run in parallel, or more than one context window of work): follow [BIG-WORK.md](BIG-WORK.md) to build on an integration branch with one implementer subagent per step, then come back for Prove onward.
 

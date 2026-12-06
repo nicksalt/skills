@@ -9,6 +9,10 @@ A discipline for hard bugs. Skip phases only when explicitly justified.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
+## Claim the ticket
+
+Claim each ticket the user gives you or you file while diagnosing, the moment work on it starts, here or in a thread or subagent you hand it to: set it to the tracker's active state (Active, In Progress, or what `docs/agents/issue-tracker.md` names) and assign it to the user.
+
 ## Redact
 
 This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
