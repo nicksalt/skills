@@ -192,7 +192,7 @@ Visual evidence is S-tier, and it is the default for anything a user can see: UI
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
-Say in one line how you proved it, and list anything you could not verify.
+Say in one line how you proved it, and list anything you could not verify. When no permanent test cleared the repo's bar, write `Tests kept: none` and show the temporary proof instead.
 
 ### Merge Danger
 
@@ -208,7 +208,7 @@ When the PR covers the item's acceptance criteria in full, move it to the state 
 
 ### Footer
 
-End with the public model name and harness that made the changes, for example `Created with <model> in <harness>.` Include subagent models that wrote part of the change. Use the model name the harness reports; if it isn't available, name the harness without guessing a model. If the repo or harness supplies its own attribution line, use that instead.
+End with the public model name and harness that made the changes, for example `Created with <model> in <harness>.` Include subagent models that wrote part of the change. Use the human-readable model name the harness, runtime info or model catalog reports, not a raw slug. Trust it even when the model is newer than your training cutoff. Name the harness alone only when it exposes no model, and never substitute another model's name. If the repo or harness supplies its own attribution line, use that instead.
 
 ## Filing
 
