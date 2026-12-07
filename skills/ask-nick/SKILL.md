@@ -19,7 +19,7 @@ A **flow** is a path through the skills. Most work travels the **main flow**; th
 3. **`implement`** takes the ticket to a PR that is **ready to merge, then stops** (full stop). On the way it builds with **`tdd`**, proves the change (visual evidence for anything a user sees, via the repo's **`verify-*`** skill when there is one), reviews with **`code-review`**, files with **`pr`**, and watches CI and bots with **`babysit-pr`**. A big chunk fans out on an integration branch, one subagent per step. Say **"full send"** to have it merge too.
 4. **`/retro`** closes the loop after a build, especially one that went sideways: it turns mistakes into checks, standards and steering files. For a mistake agents keep repeating, **`/correct`** makes it impossible (architecture, types, lint) instead of writing another rule.
 
-Keep steps 1 and 2 in one context window so the spec builds on the grilling. `implement` can start fresh from the ticket. See [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for when to continue, clear, compact, hand off, or use a subagent.
+Keep steps 1 and 2 in one context window so the spec builds on the grilling. `implement` can start fresh from the ticket and its spec. See [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for when to continue, clear, compact, hand off, or use a subagent.
 
 ## Side flows
 

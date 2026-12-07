@@ -9,7 +9,7 @@ Own the work from its current state to a PR that is ready to merge. By default, 
 
 ## Start
 
-1. If the user passed a ticket reference, fetch it from the tracker in `docs/agents/issue-tracker.md` and state its title. If the reference is ambiguous, ask.
+1. If the user passed a ticket reference, fetch it (and its parent spec, if it has one) from the tracker in `docs/agents/issue-tracker.md` and state its title. If the reference is ambiguous, ask.
 2. Inspect `git status` and keep unrelated changes intact. If you are on the default branch, create a branch.
 3. **Size it.**
    - **One outcome that fits one session**: build it here (next section).
@@ -19,8 +19,8 @@ Own the work from its current state to a PR that is ready to merge. By default, 
 
 1. **Build** with the smallest change that meets the goal. Fix the case that happened, not every case that could. Call the Skill tool with `tdd` at the seams the spec agreed. Run the typecheck and single test files often, and the full suite once at the end.
 2. **Prove it.** See Proof. If the repo has a `verify-*` skill for the service you touched, use it. When the change touches a shared contract (a schema, an API, a queue message, a shared type), run `blast-radius` too.
-3. **Review.** Call the Skill tool with `code-review` on the branch. Fix the real findings; re-prove anything you change. Run `council` only if the user asked for it.
-4. **File the PR** with the `pr` skill. Rebase onto the latest default branch first. Link the ticket the way the tracker doc says.
+3. **Review.** Commit, then call the Skill tool with `code-review` on the branch. Fix the real findings and commit them on top; re-prove anything you change. Run `council` only if the user asked for it.
+4. **File the PR** with the `pr` skill. Rebase onto the latest default branch first. Link the ticket the way the tracker doc says. Post the code-review reports on the PR as a comment.
 5. **Babysit** with the `babysit-pr` skill. Fix real findings and CI failures; prove each fix before you push it.
 6. **Stop at the gate** (below), unless this is a full send.
 
@@ -38,7 +38,7 @@ Proof is evidence you observed yourself in this session. Use the most direct pro
 
 - Reproduce the original failure, apply the fix, then watch the same reproduction pass.
 - Run the checks the repo's CI runs (typecheck, lint, tests).
-- When the behavior has no test and the repo has a test setup, add one focused test that fails without the fix.
+- A temporary test that fails before the fix and passes after is proof. Keep it as a permanent test only if it clears the repo's testing bar (with no bar, only if it guards a realistic user-facing regression that types, lint and existing tests miss); otherwise delete it before committing and record the run in the PR's Evidence.
 - **Anything a user can see gets visual proof:** UI changes, and changes that are not UI but alter what a user sees (a schema field that surfaces in a form, an API change that changes a screen). Run the app and capture before and after screenshots or a short recording, from fixtures or test data, never production data. Green mocked tests do not prove the user experience works.
 
 If you cannot find a way to prove a change, you do not have full confidence. Ask the user.

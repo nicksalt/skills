@@ -11,10 +11,12 @@ On GitHub, prefix the comment with this note callout:
 Actual comment starts here.
 ```
 
-Use the verified public name of the model that wrote the comment, and the
-user's name or GitHub login.
+Use the human-readable model name the harness, runtime info or model catalog
+reports (not a raw slug), and the user's name or GitHub login. Trust the
+reported model name even when it is newer than your training cutoff.
 
-If the harness does not expose a model name, use the harness name. Do not guess.
+Name the harness alone only when it exposes no model, and never substitute
+another model's name.
 
 Azure DevOps doesn't render GitHub callouts. Start the comment with this line instead, followed by a blank line:
 
