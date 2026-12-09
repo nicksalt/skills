@@ -28,9 +28,9 @@ Stay active from step 1 to the gate. If you end your turn while checks or bots a
 
 ## Review rounds
 
-A round is one review pass: a `code-review` run, a council pass, or the bot findings on one push. Before you fix a round, name the component each finding lands in: one function, one module, or one family of matchers or rules that do the same job.
+A round is one review pass: a `code-review` run, a full council pass, or the bot findings on one push. Before you fix a round, name the component each finding lands in: one function, one module, or one family of matchers or rules that do the same job.
 
-When a third round finds new problems in a component two earlier rounds already hit, stop fixing it. Findings that keep landing in one place mean its design is wrong, not its details. Ask the user with the component, what each round found there, and the design alternatives, your recommendation first. Write no more code until they decide. If child agents build or review for you, you keep this count.
+When a third round finds new problems in a component two earlier rounds already hit, you are at the **round limit**: stop fixing it. Findings that keep landing in one place mean its design is wrong, not its details. Ask the user with the component, what each round found there, and the design alternatives, your recommendation first. Write no more code until they decide. If child agents build or review for you, you keep this count.
 
 ## What invoking this skill authorizes
 
