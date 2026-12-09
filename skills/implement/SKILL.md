@@ -19,12 +19,18 @@ Own the work from its current state to a PR that is ready to merge. By default, 
 
 1. **Build** with the smallest change that meets the goal. Fix the case that happened, not every case that could. Call the Skill tool with `tdd` at the seams the spec agreed. Run the typecheck and single test files often, and the full suite once at the end.
 2. **Prove it.** See Proof. If the repo has a `verify-*` skill for the service you touched, use it. When the change touches a shared contract (a schema, an API, a queue message, a shared type), run `blast-radius` too.
-3. **Review.** Commit, then call the Skill tool with `code-review` on the branch. Fix the real findings and commit them on top; re-prove anything you change. Run `council` only if the user asked for it.
+3. **Review.** Commit, then call the Skill tool with `code-review` on the branch. Fix the real findings and commit them on top; re-prove anything you change. Run `council` only if the user asked for it. Every review from here to the gate counts toward [Review rounds](#review-rounds).
 4. **File the PR** with the `pr` skill. Rebase onto the latest default branch first. Link the ticket the way the tracker doc says. Post the code-review reports on the PR as a comment.
 5. **Babysit** with the `babysit-pr` skill. Fix real findings and CI failures; prove each fix before you push it.
 6. **Stop at the gate** (below), unless this is a full send.
 
 Stay active from step 1 to the gate. If you end your turn while checks or bots are still running, the work stops, because nobody will prompt you again. Wait with the watcher from `babysit-pr`.
+
+## Review rounds
+
+A round is one review pass: a `code-review` run, a full council pass, or the bot findings on one push. Before you fix a round, name the component each finding lands in: one function, one module, or one family of matchers or rules that do the same job.
+
+When a third round finds new problems in a component two earlier rounds already hit, you are at the **round limit**: stop fixing it. Findings that keep landing in one place mean its design is wrong, not its details. Ask the user with the component, what each round found there, and the design alternatives, your recommendation first. Write no more code until they decide. If child agents build or review for you, you keep this count.
 
 ## What invoking this skill authorizes
 
@@ -63,4 +69,4 @@ In T3 Code, call `unwatch_pull_request` before the handoff or a question. Report
 
 ## Asking the user
 
-Ask only when you cannot continue alone: you cannot prove the change, the gate cannot pass and you cannot fix that, the next step is outside what this skill authorizes, the goal is ambiguous in a way that changes the result, or another PR makes this one obsolete. Use the harness's question tool (`AskUserQuestion` in Claude Code, `request_user_input` in Codex), with the PR link, the blocker, and the options with your recommendation first. Decide everything else yourself with sensible defaults, and list those decisions in the report.
+Ask only when you cannot continue alone: you cannot prove the change, the gate cannot pass and you cannot fix that, review hits the round limit in Review rounds, the next step is outside what this skill authorizes, the goal is ambiguous in a way that changes the result, or another PR makes this one obsolete. Use the harness's question tool (`AskUserQuestion` in Claude Code, `request_user_input` in Codex), with the PR link, the blocker, and the options with your recommendation first. Decide everything else yourself with sensible defaults, and list those decisions in the report.
