@@ -77,7 +77,9 @@ If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
 review after, within the rounds the user agreed to. Stop when all delegates are
-satisfied or the rounds run out, and say which.
+satisfied, the rounds run out, or findings hit the round limit in the
+`implement` skill's [Review rounds](../implement/SKILL.md#review-rounds), and
+say which.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited. Never add tests or extract helpers solely to satisfy

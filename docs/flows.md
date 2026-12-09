@@ -38,6 +38,7 @@ flowchart TB
   review --> file[pr: problem first,<br/>before/after visuals]
   file --> watch[babysit-pr:<br/>pr-wait / watch_pull_request /<br/>ado-pr-wait]
   watch -->|findings or CI| prove
+  watch -.->|3rd round, same component| design([Design back to user])
   watch --> gate{{Merge gate}}
 ```
 
