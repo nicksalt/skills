@@ -2,6 +2,25 @@
 
 Applies to every comment an agent posts on the user's behalf, on GitHub or Azure DevOps.
 
+## Bots and people
+
+Reply to review bots (Greptile, Macroscope, CodeRabbit, docs bots and the
+like) yourself, then resolve the thread.
+
+Leave replies to people to the user. When a person's review comment asks for a
+change, verify and fix it as you would a bot finding, then draft the reply for
+the user: what changed (or why you declined), the commit, any before/after
+evidence, and the thread link. Write it in the user's voice skill, if one is
+installed, and without the attribution note, since the user posts it as their
+own. Hand the draft over in your next message and leave the thread open, its
+status unchanged. A comment that asks for no change gets no draft: name it in
+your report.
+
+Reply to a person yourself only when the user asks you to, in the format
+below.
+
+## Format
+
 On GitHub, prefix the comment with this note callout:
 
 ```md
