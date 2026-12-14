@@ -4,7 +4,7 @@
     "matt": {
       "repo": "mattpocock/skills",
       "branch": "main",
-      "synced": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "synced": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "release": "v1.3.2",
       "watch": [
         "skills/engineering",
@@ -16,7 +16,7 @@
     "tstack": {
       "repo": "t3dotgg/tstack",
       "branch": "main",
-      "synced": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+      "synced": "b4260d887cf22bd26617cdf86847138577d46414",
       "watch": [
         "skills"
       ]
@@ -24,7 +24,7 @@
     "pstack": {
       "repo": "cursor/plugins",
       "branch": "main",
-      "synced": "dc596cc050ee187d0a3d67360e764e4c8238f543",
+      "synced": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
       "watch": [
         "pstack/skills",
         "pstack/agents"
@@ -33,7 +33,7 @@
     "t3code": {
       "repo": "pingdotgg/t3code",
       "branch": "main",
-      "synced": "9a3f183fc3149e7352cee9a28879fbde80c573a9",
+      "synced": "1eb16642cba0444000e745c0620911782b5b2bb4",
       "watch": [
         ".agents/skills"
       ]

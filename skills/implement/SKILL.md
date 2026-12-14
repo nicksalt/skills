@@ -49,6 +49,14 @@ Proof is evidence you observed yourself in this session. Use the most direct pro
 
 If you cannot find a way to prove a change, you do not have full confidence. Ask the user.
 
+## WIP on pushback
+
+If the PR is open and the user pushes back in any way (disagrees, asks for changes, or questions the diff), mark it WIP immediately before investigating or editing:
+
+1. Convert it to draft (`gh pr ready --undo` on GitHub; `az repos pr update --id <n> --draft true` on Azure DevOps) and prefix the title with `WIP:` if it isn't already. If you can't convert it to draft, still prefix `WIP:` and warn that it remains mergeable.
+2. Confirm auto-merge / auto-complete is off and it is not in a merge queue. If it is already merged or closed, stop and report immediately.
+3. Keep draft + `WIP:` while iterating or if handing back unresolved. Once resolved and pushed, remove `WIP:` and mark it ready (`gh pr ready` / `az repos pr update --id <n> --draft false`) so CI and review bots run on the new head before stopping at the gate.
+
 ## The merge gate
 
 Ready means all of these are true on the latest commit:
@@ -59,13 +67,13 @@ Ready means all of these are true on the latest commit:
 - No human review still requests changes.
 - The branch is up to date with the default branch and the platform reports it mergeable.
 
-Then fetch the target branch and check the live PR's head, base, checks, reviews and mergeability. Confirm it is open, not a draft, and not set to merge without the user. Report one verdict:
+Then fetch the target branch and check the live PR's head, base, checks, reviews and mergeability. Confirm it is open, not a draft or marked `WIP:`, and not set to merge without the user. Report one verdict:
 
 - **Ready to merge:** the gate passes. Leave the PR open and unmerged.
 - **Waiting for required approval:** only human approval remains. Confirm that this is the actual blocker.
 - **Blocked:** what prevents readiness, what you tried, and what is needed.
 
-In T3 Code, call `unwatch_pull_request` before the handoff or a question. Report the PR link, the final head, the verdict, your proof, the review outcome, and the remaining risks. Say whether the PR is still open and unmerged.
+In T3 Code, call `unwatch_pull_request` before the handoff or a question. Report the PR link, the final head, the verdict, your proof, the review outcome, and the remaining risks. Say whether the PR is still open, unmerged, and draft/WIP.
 
 ## Asking the user
 

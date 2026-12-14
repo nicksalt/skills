@@ -136,8 +136,10 @@ Decline the rest with a written reason (citing the repo's testing bar when
 declining test asks), and list them as follow-ups:
 unneeded tests, guards for edge cases that do not matter, extra integration
 or compatibility, and small performance costs. Prefer the fix that deletes or
-narrows code. When findings keep landing in one component, stop at the round
-limit in the `implement` skill's [Review rounds](../implement/SKILL.md#review-rounds).
+narrows code. If review fixes start growing the PR meaningfully, stop
+immediately and check with the user. When findings keep landing in one
+component, stop at the round limit in the `implement` skill's
+[Review rounds](../implement/SKILL.md#review-rounds).
 
 ## Base branch and merging
 
