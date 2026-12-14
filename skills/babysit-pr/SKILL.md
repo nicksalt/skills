@@ -32,9 +32,9 @@ branch conflicts.
   working on.
 - **A wake is news, not a merge decision.** Check the merge gate yourself.
 - **Unwatch when you hand off.** A watched thread stays in Working and out of
-  the user's inbox. When you stop (ready, blocked, or asking the user a question),
-  call `unwatch_pull_request` first. A merge or close ends the watch on its
-  own.
+  the user's inbox. When you stop (ready, blocked, asking the user a question,
+  or handing over a reply for them to post), call `unwatch_pull_request`
+  first. A merge or close ends the watch on its own.
 - **"Stopped watching, could not read it"** usually means GitHub's rate limit
   is used up. Run `gh api rate_limit --jq .resources.graphql` before you
   watch again. If `remaining` is near 0, wait for `reset` with one background
@@ -96,11 +96,11 @@ Run it with the Monitor tool in Claude Code, the same way as `pr-wait`. Start
 it again after you push. ADO resets votes on push and reruns builds, so expect
 policy events after every push.
 
-Reply to threads per the `pr` skill's [COMMENTS.md](../pr/COMMENTS.md), and
-resolve a thread (set its status to `fixed` or `wontFix`) only after the reply
-posted. Read the repo's `docs/agents/pull-requests.md` for its review policy,
-for example a size check that needs an independent approval and a manual
-requeue.
+Reply to bot threads per the `pr` skill's [COMMENTS.md](../pr/COMMENTS.md),
+and resolve one (set its status to `fixed` or `wontFix`) only after the reply
+posted. A person's thread stays `active` for the user to answer. Read the
+repo's `docs/agents/pull-requests.md` for its review policy, for example a size
+check that needs an independent approval and a manual requeue.
 
 ## GitHub rate limits
 
@@ -125,6 +125,9 @@ wait for it and never hold a merge for it.
 If a review bot leaves feedback you believe is not worth addressing, reply with
 a written reason and resolve the comment. Format every comment posted on the
 user's behalf per the `pr` skill's [COMMENTS.md](../pr/COMMENTS.md).
+
+A person's review comment gets the same verify-and-fix, but its reply goes to
+the user as a draft, per [Bots and people](../pr/COMMENTS.md#bots-and-people).
 
 Screenshots and videos help as well, when you have a way to upload them.
 
@@ -152,7 +155,15 @@ user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
 when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
+head.
+
+A draft reply for the user is a hand-off. Once the fix is pushed, stop: in T3
+Code unwatch so the thread reaches the user's inbox, and end your turn with
+each draft, its thread link, and the state of CI on that commit. Watch again
+when the user comes back. Until the user answers, the person's thread counts
+as unresolved, so the PR is not ready.
+
+Merge only when the user explicitly requested it;
 otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and
