@@ -46,4 +46,4 @@ Used by `/wayfinder`. The **map** is a parent work item (an Epic or Feature tagg
 
 - **Frontier query:** the map's open children with no open Predecessor and no assignee; first in backlog order wins.
 - **Claim:** assign the child to yourself and set it `Active`, as the session's first write.
-- **Resolve:** comment the answer, set it `Resolved`, then append a context pointer (gist + link) to the map's description.
+- **Resolve:** comment the answer, set it `Resolved`, then add a context pointer (gist + link) under the map's Decisions so far heading.

@@ -83,4 +83,6 @@ say which.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited. Never add tests or extract helpers solely to satisfy
-optional nits or chase a higher score once real bugs are fixed.
+optional nits or chase a higher score once real bugs are fixed. If the PR size
+starts to grow meaningfully from review changes, stop immediately and check
+with the user.
