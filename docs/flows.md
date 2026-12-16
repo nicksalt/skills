@@ -33,7 +33,8 @@ flowchart TB
   build --> prove[Prove it]
   prove -.->|repo has one| verify["verify-&lt;app&gt; skill"]
   prove -.->|shared contract| blast[blast-radius]
-  prove --> review[code-review]
+  prove --> review[Private code-review in author mode]
+  review -->|confirmed fixes| prove
   review -.->|only if asked| council["/council"]
   review --> file[pr: problem first,<br/>before/after visuals]
   file --> watch[babysit-pr:<br/>pr-wait / watch_pull_request /<br/>ado-pr-wait]
@@ -46,7 +47,9 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  bug([Something broke]) --> diag[diagnose] --> implp[implement: Prove onward]
+  bug([Something broke]) --> diag[diagnose]
+  diag -->|fix going to PR| implp[implement: Prove onward]
+  diag -->|standalone fix| check[Private code-review in author mode]
   diag -.->|not for now| spec[spec]
   inbox([Issues / external PRs]) --> triage["/triage"] -->|agent-ready brief| impl[implement]
   huge([Too big to plan in one go]) --> way["/wayfinder"]

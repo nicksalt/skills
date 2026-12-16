@@ -129,6 +129,8 @@ If a correct seam exists:
 
 ## Phase 6: Cleanup
 
+When you changed code to fix the bug, run `code-review` in author mode on the fix and its affected callers after removing debug instrumentation. If `implement` owns the next review, use that pass once. Evaluate the private findings yourself and fix confirmed in-scope issues. Re-run the original repro and regression test after edits, then recheck the delta. Diagnosis alone ends without a code review.
+
 Required before declaring done:
 
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)

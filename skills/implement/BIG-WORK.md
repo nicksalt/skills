@@ -33,7 +33,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once every unit is merged, clean up all **implementer subagent** worktrees.
 
-8. Return to [SKILL.md](SKILL.md) at **Prove it**, working on the integration branch. Its review step runs `code-review` on the whole branch; fix what it raises in a single fresh **implementer subagent**.
+8. Return to [SKILL.md](SKILL.md) at **Prove it**, working on the integration branch. Its review step runs `code-review` in author mode on the whole branch. The originating agent evaluates the private findings and owns the fixes and verification.
 
 
 If the user asked for the `workhorse` pattern, give implementer subagents the economical model it names.
