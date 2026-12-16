@@ -17,8 +17,22 @@ For a recheck, verify earlier findings and inspect the delta since the reviewed 
 
 ## Look for a wrong result that passes
 
-- Walk a realistic input from trigger to final output or external effect. Compare base and head. Follow the real producer and consumer through serialization, storage and retries.
-- Ask what could look successful while the user gets the wrong result. Check for omitted content, incorrect attribution, silent fallback and actions under the wrong identity. Compare what the happy path, fallback and dry run actually do.
+Derive what must stay true for the user from the task, callers and base behaviour. Walk a realistic input to the final output or external effect on base and head. On a large diff, list the independent user outcomes privately and cover each, even after finding a blocker. Start with the result most likely to be wrong without anyone noticing.
+
+Vary one assumption the happy path relies on. For cached or deployed code, follow the first request in a fresh process with different build and runtime inputs. Compare exactly which versions and owners reach the user.
+
+For collections, start where the source is first read. Find the first operation that can turn many results into one or none. What guarantees it is safe to stop there? Trace two distinct items in separate groups, then empty the first group. Account for each item before and after filtering. If the source shape is unknown, name the sample that would settle a material risk.
+
+These examples adapt past failures. Use the relevant ones, then test a failure specific to this diff that the examples would miss.
+
+- **Values crossing a boundary.** A service sent `1` while a screen branched on `"Ready"`. For each changed contract that controls behaviour, write down a concrete value as actually serialized or stored, apply the consumer's conversion and follow the branch it takes. Check what a mock supplies instead.
+- **Rules that discard or replace data.** Removing internal notes also erased valid answers with nowhere else to go. Pair a case the rule should remove with the closest legitimate case it must preserve. Locate both in the final output, even if the spec calls for blanket removal. Separate an ambiguous product decision from a demonstrated regression.
+- **Shared state.** Two services requested equivalent indexes under different names. Each started on an empty database and the second failed on upgrade. Try the other writer's existing state, reverse the order and check retry behaviour. Compare the actual operations and defaults.
+
+For each outcome and consequential side effect, identify the guard that preserves it, the concrete failure or the missing evidence. Keep the working list private.
+
+## Check detection and standards
+
 - Identify the test, alert or user-visible evidence that would expose the error. Check what it measures. A successful request or completed job proves little about the contents. State any detection gap precisely. An absent alert alone is insufficient evidence of a defect.
 - Apply the repo's judgement rules. When a matcher interprets human language, trace who wrote the text and which step already interprets it. Try a realistic paraphrase, negation or formatting variation. Distinguish meaning from parsing a controlled format. Report one underlying design issue with the owning step and applicable rule. Label a proven wrong result separately from a rule violation with no demonstrated failure.
 
@@ -26,7 +40,7 @@ For a recheck, verify earlier findings and inspect the delta since the reviewed 
 
 Treat newly reachable code as part of the diff. Start from the deployed configuration. Trace one item through each external boundary, separating the initiating process from downstream workers. For each effect, establish the effective identity, who authorized it, whether it happens per run, item or retry, the maximum fan-out and the guard that enforces it. Multiply by a realistic batch. Verify that a successful outcome excludes unintended effects. A mock at the boundary cannot establish what happens beyond it.
 
-Before finishing, account for each consequential effect with a guard, finding or explicit evidence gap. Report the concrete failure scenarios and material gaps only.
+For example, one scheduled check can sign in with a shared fallback account once per item. Compare the credentials and destination used by the real worker on success, fallback and retry with those exercised by the dry run. Include work picked up independently of the triggering item.
 
 ## Challenge the finding
 
@@ -34,12 +48,14 @@ Try to disprove each candidate using guards, realistic configuration, alternate 
 
 ## Return the review
 
-Lead with actionable defects ranked by customer impact and likelihood. For comparable harm, prioritize failures likely to escape detection. Give file and line, trigger, expected and actual outcome, detection evidence and a regression check. Mark reproduced versus source-traced. Separate likely failures under the supplied conditions from cases requiring additional assumptions. Separate Spec and Standards when reporting either. Cite the rule behind a consequential design violation. Never count the same cause twice.
+Lead with the few defects most likely to change the merge decision. For comparable harm, prioritize failures likely to escape detection. Give file and line, trigger, expected and actual outcome, detection evidence and a regression check. Mark reproduced versus source-traced. Group other confirmed defects concisely. Separate likely failures under the supplied conditions from cases requiring additional assumptions. Separate Spec and Standards when reporting either. Cite the rule behind a consequential design violation. Never count the same cause twice. Reserve optional cleanup for author mode.
 
 Say plainly when no material issue survives. Include the range, checks run and material gaps. Mark stale evidence if the head moved. For a recheck, distinguish fixed, still present, unverified and new issues.
 
 ## Author mode
 
-Return the entire report privately to the originating agent. Never publish internal findings or cleanup notes as PR comments, review threads or PR description text. The originating agent checks the evidence, fixes confirmed in-scope defects and material spec or standards gaps, and re-proves affected behaviour. Keep unresolved risks visible to the user. The reviewer stays read-only.
+Return the entire report privately to the originating agent. Never publish internal findings or cleanup notes as PR comments, review threads or PR description text. The reviewer stays read-only.
+
+The originating agent checks the evidence and fixes confirmed in-scope defects and material spec or standards gaps. For a defect, turn the triggering input into a regression check. Use a safe local reproduction to show it fails before the fix and passes after. Check that the closest valid behaviour still works. If execution is unavailable, explain what remains unverified. On recheck, follow the original input through the fix to its final effect. Keep unresolved risks visible to the user.
 
 Include a separate cleanup pass on the changed code. Look for confusing names, duplicated decisions that can drift, unclear ownership, unnecessary complexity and tests coupled to internals. Suggest a concrete simplification and explain its benefit. Keep optional suggestions separate from defects, outside PR comments and review-round limits. Skip preference-only syntax changes. Revisit cleanup only on newly changed code.
