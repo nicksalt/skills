@@ -57,6 +57,7 @@ flowchart LR
   theirs([Someone else's PR or thread]) --> take[takeover]
   take -.->|just rebase| mod[takeover: modernize mode]
   take --> pr[pr] --> bab[babysit-pr]
+  here([Return to this thread]) --> catchup["/catch-up"]
   later([Pick work back up]) --> hand["/handoff: resume"]
   stop([Stop for now]) --> handw["/handoff: write"]
 ```

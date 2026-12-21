@@ -27,6 +27,7 @@ Keep steps 1 and 2 in one context window so the spec builds on the grilling. `im
 - **Incoming issues or PRs:** **`/triage`** moves them through the triage states and writes agent-ready briefs that `implement` can pick up.
 - **Work too big for one session to plan:** **`/wayfinder`** maps it as decision tickets and resolves them one at a time. For an ambitious change someone reviews after stepping away, **`/figure-it-out`** designs its own auditable playbook.
 - **Someone else's PR or thread:** **`takeover`** finishes it and keeps their credit. Just rebasing an old PR? Same skill, modernize mode.
+- **Returning to this thread:** **`/catch-up`** checks whether the work still matters and lists open decisions and the next step.
 - **Picking work back up:** **`/handoff`** writes a handoff doc, or resumes from a T3 thread or a handoff doc.
 - **A second opinion from other models:** **`/council`** (asks you which models and how many rounds). Best for UI work, with screenshots.
 
@@ -52,6 +53,6 @@ Keep steps 1 and 2 in one context window so the spec builds on the grilling. `im
 
 ## Trials
 
-Skills in the repo's `trial/` folder are on probation: `ketchup`, `automate-me`, `no-comments`. Suggest one only when it clearly fits, and say it's a trial.
+Skills in the repo's `trial/` folder are on probation: `automate-me`, `no-comments`. Suggest one only when it clearly fits, and say it's a trial.
 
 The visual version of this map is `docs/flows.md` in the skills repo.

@@ -25,10 +25,10 @@ Start with [`docs/flows.md`](docs/flows.md) for how they chain, or run `/ask-nic
 | | `blast-radius`, `/correct` | What a change breaks elsewhere; make repeat mistakes impossible |
 | Review | `code-review`, `/council` | Defect, spec and standards review with private author feedback. Multi-model review on request. |
 | PRs | `pr`, `babysit-pr`, `takeover` | File with before/after evidence; watch CI and bots; finish or modernize someone's PR |
-| Context | `/handoff`, `/wait-what`, `/retro` | Write or resume a handoff; re-pitch; learn from a session |
+| Context | `/catch-up`, `/handoff`, `/wait-what`, `/retro` | Check this thread and outstanding decisions, write or resume a handoff; re-pitch; learn from a session |
 | Meta | `writing-for-agents`, `/unslop`, `/setup`, `/ask-nick` | Write skills; cut AI tells; configure a repo; find the right skill |
 
-`trial/` holds skills on probation: `ketchup`, `automate-me`, `no-comments`.
+`trial/` holds skills on probation: `automate-me`, `no-comments`.
 
 ## Install
 

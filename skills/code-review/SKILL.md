@@ -23,6 +23,10 @@ Use the available Codex and Claude subscriptions by default. Include Antigravity
 
 Give each reviewer the same pinned change, spec and constraints, plus prior findings on a recheck. One follows the main user outcome. The other independently tries to break it through a different caller, initial state, identity or retry. Neither sees the other's conclusions. Wait for both before editing, verify disputed claims against the code or a safe probe, and merge by root cause. This counts as one round.
 
+## Check the change against the spec
+
+Walk the spec requirement by requirement and account for each one in the diff. Quote the spec line for every gap: a requirement that is missing or partial, behaviour nobody asked for, or a requirement that looks implemented but does the wrong thing.
+
 ## Look for a wrong result that passes
 
 Derive what must stay true for the user from the task, callers and base behaviour. Walk a realistic input to the final output or external effect on base and head. On a large diff, list the independent user outcomes privately and cover each, even after finding a blocker. Start with the result most likely to be wrong without anyone noticing.

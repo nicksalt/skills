@@ -109,7 +109,7 @@ Tool preference:
 
 **Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
 
-**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
+**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Alternate baseline and fixed runs under the same conditions. If the gap is smaller than run-to-run variation, report no measurable difference.
 
 ## Phase 5: Fix + regression test
 
@@ -123,9 +123,17 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-3. Apply the fix.
+3. Apply the fix at the [root cause](#fix-the-root-cause).
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
+
+### Fix the root cause
+
+The root cause is the first place the system did something wrong, or failed to handle a legitimate state. Ask whether the state behind the symptom should exist at all. If it should, handle it where the code broke. If it shouldn't, trace what produced it and fix that; a guard, retry, clamp or swallowed error at the symptom hides the bug. Then search for the same fault elsewhere: fix the occurrences in scope and report the rest.
+
+### When fixes keep failing
+
+After two fixes that share a **premise** have failed, suspect the premise. Before a third fix, write down the one sentence both assumed, then make an observation that would come out differently if it were false. If it is false, return to Phase 3 with what the failures have in common.
 
 ## Phase 6: Cleanup
 
