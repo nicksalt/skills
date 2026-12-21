@@ -1,0 +1,5 @@
+interface:
+  display_name: "Catch up"
+  short_description: "Check this thread’s live status, decisions and next step"
+policy:
+  allow_implicit_invocation: false

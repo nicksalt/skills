@@ -55,3 +55,13 @@ Make internals unreachable from outside the module, so an import from outside fa
 Two or more places list the same items, and adding an item means editing every list. An agent that sees one list updates only that one.
 
 Keep one list and derive the others from it. If a list can't be derived, make the build fail when the lists disagree.
+
+## Unsafe retries
+
+Run a job twice, then imagine a crash after an external write but before the checkpoint. Can a retry duplicate an effect or skip unfinished work?
+
+Give each operation a stable identity and make repeated writes safe. Resume from durable progress.
+
+## Conflicting flags
+
+List the combinations of boolean flags that describe one lifecycle. If some combinations are impossible, model the valid states and transitions explicitly. Keep independent facts separate.

@@ -4,7 +4,7 @@
     "matt": {
       "repo": "mattpocock/skills",
       "branch": "main",
-      "synced": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "synced": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "release": "v1.3.2",
       "watch": [
         "skills/engineering",
@@ -24,7 +24,7 @@
     "pstack": {
       "repo": "cursor/plugins",
       "branch": "main",
-      "synced": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "synced": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
       "watch": [
         "pstack/skills",
         "pstack/agents"
@@ -33,7 +33,7 @@
     "t3code": {
       "repo": "pingdotgg/t3code",
       "branch": "main",
-      "synced": "1eb16642cba0444000e745c0620911782b5b2bb4",
+      "synced": "7a37d50d81b2d9b7fcd7e2dac1f534c92f216bb9",
       "watch": [
         ".agents/skills"
       ]
@@ -275,7 +275,11 @@
         "path": "skills/productivity/writing-for-agents"
       }
     ],
-    "trial/ketchup": [
+    "catch-up": [
+      {
+        "source": "tstack",
+        "path": "skills/catch-up"
+      },
       {
         "source": "pstack",
         "path": "pstack/skills/ketchup"
