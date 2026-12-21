@@ -1,12 +1,31 @@
 ---
 name: babysit-pr
-description: Monitor a pull request on GitHub or Azure DevOps through review and CI, and fix the real findings. Use when the user asks to monitor, watch, or babysit a PR.
+description: Monitor a pull request on GitHub or Azure DevOps through CI and review. Account for every comment, fix valid findings and resolve or escalate each thread. Use when the user asks to monitor, watch, or babysit a PR.
 ---
 
 # Babysit PR
 
 Many repos have AI review bots. They're helpful, even if they are not always
 right.
+
+## Completion
+
+Babysitting includes comment resolution, even when the user says “until CI passes”.
+On entry, on every wake or push, and before handoff or merge, check the current
+head and read all pages of general comments, reviews, inline threads and replies.
+Carry open points across pushes, including outdated diffs. Recheck edited or
+reopened threads. Account for each point in a multi-item comment separately.
+
+On Azure DevOps, general comments can block merge even when T3 reports zero
+review threads. Read the native PR threads, including those without a file.
+From the checkout, `scripts/ado-pr-wait <pr-id> --until threads` checks once
+and prints open thread IDs. Read their full discussions. On GitHub, check
+conversation comments as well as review threads.
+
+Report ready only after the latest checks pass, every point has a verified
+outcome, and the host confirms no unresolved threads. A green watcher exit
+alone covers CI. If the thread list is incomplete or unavailable, report the
+gap and withhold readiness. Report any required human approval separately.
 
 ## Waiting
 
@@ -77,13 +96,13 @@ Wait with `scripts/ado-pr-wait` from this skill's directory (use its absolute
 path). It reads with the Azure CLI, so `az` must be logged in.
 
 ```bash
-ado-pr-wait <pr-id> [--org URL] [--project NAME] [--until ready|green|any-change] [--interval 60]
+ado-pr-wait <pr-id> [--org URL] [--project NAME] [--until ready|green|threads|any-change] [--interval 60]
 ```
 
 It detects the organization and project from the checkout's remote. It prints
 one line per event (policy state, new non-author comment, reviewer vote, merge
 status). It exits 0 when the `--until` condition is met or the PR completes, 1
-when it needs you (a blocking policy rejected, conflicts, abandoned, a reviewer
+when it needs you (active or pending threads, a blocking policy rejected, conflicts, abandoned, a reviewer
 rejected or is waiting for the author), and 2 on bad input.
 
 - `ready` (default): blocking checks approved, no active threads, no
@@ -96,10 +115,7 @@ Run it with the Monitor tool in Claude Code, the same way as `pr-wait`. Start
 it again after you push. ADO resets votes on push and reruns builds, so expect
 policy events after every push.
 
-Reply to bot threads per the `pr` skill's [COMMENTS.md](../pr/COMMENTS.md),
-and resolve one (set its status to `fixed` or `wontFix`) only after the reply
-posted. A person's thread stays `active` for the user to answer. Read the
-repo's `docs/agents/pull-requests.md` for its review policy, for example a size
+Read the repo's `docs/agents/pull-requests.md` for its review policy, for example a size
 check that needs an independent approval and a manual requeue.
 
 ## GitHub rate limits
@@ -111,23 +127,29 @@ used up, the REST limit is separate and usually still has room. Use
 
 ## Reviews
 
-Only act on checks and comments newer than the latest push. Verify every bot
-finding against the source before changing code. Fix real findings and CI
-failures, distinguish repository failures from infrastructure flakes, and reply
-with a written reason when dismissing false positives.
+Diagnose CI failures on the current head. Fix regressions and retry the failed
+job when the evidence points to a transient infrastructure failure.
+
+Check each point against the current code. For a valid finding, fix it and
+verify the reported case. Give the commit and the result of the check. For
+an already handled, mistaken or out-of-scope request, explain why with
+specific evidence and any remaining trade-off. A status change or “done”
+alone leaves the point unanswered.
+
+- **Bots:** Reply on the user's behalf per [COMMENTS.md](../pr/COMMENTS.md).
+  Address every point before resolving. Verify the reply posted, then resolve
+  and read back the status. If automation closed a thread, verify the fix and
+  record the reason in the handoff. Avoid duplicate replies.
+- **People:** Follow [Bots and people](../pr/COMMENTS.md#bots-and-people).
+  Unless authorized to post, leave the thread open and flag it for the user
+  with the link, evidence, proposed reply and any decision needed.
+- **Uncertain or blocked:** Keep the thread open and flag the exact question
+  for the user. Include outstanding general comments even without a resolve button.
 
 If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
 reply to a Macroscope finding. Its findings cite them.
 
-CodeRabbit is advisory. Treat its findings like any other finding, but never
-wait for it and never hold a merge for it.
-
-If a review bot leaves feedback you believe is not worth addressing, reply with
-a written reason and resolve the comment. Format every comment posted on the
-user's behalf per the `pr` skill's [COMMENTS.md](../pr/COMMENTS.md).
-
-A person's review comment gets the same verify-and-fix, but its reply goes to
-the user as a draft, per [Bots and people](../pr/COMMENTS.md#bots-and-people).
+CodeRabbit is advisory. Handle its comments when present. No need to wait for it to start.
 
 Screenshots and videos help as well, when you have a way to upload them.
 
@@ -154,8 +176,7 @@ If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head.
+when the [completion checks](#completion) pass on the latest head.
 
 A draft reply for the user is a hand-off. Once the fix is pushed, stop: in T3
 Code unwatch so the thread reaches the user's inbox, and end your turn with
@@ -164,7 +185,7 @@ when the user comes back. Until the user answers, the person's thread counts
 as unresolved, so the PR is not ready.
 
 Merge only when the user explicitly requested it;
-otherwise report that the PR is ready. Right before a merge, run `git fetch` and
+otherwise report the verified state. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and
 wait for green again.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ado-pr-wait: watch one Azure DevOps pull request and print one line per real event.
 
-  ado-pr-wait <pr-id> [--org URL] [--project NAME] [--until ready|green|any-change] [--interval 60]
+  ado-pr-wait <pr-id> [--org URL] [--project NAME] [--until ready|green|threads|any-change] [--interval 60]
 
 Reads with the Azure CLI (`az repos pr`, `az devops invoke`), so `az login` and the
 azure-devops extension must already work. --org/--project default to `az devops
@@ -13,11 +13,12 @@ configure` defaults, or are detected from the current checkout's remote.
   ready       green, no active (unresolved) comment threads, and no reviewer voting
               "waiting for author" or "rejected" (default). Exits 0 with "ready except
               required human approval" when only reviewer approval remains
+  threads     check once for active or pending discussion threads, independent of CI
   any-change  stop after the first poll that prints an event
 
 Exit codes
   0  the --until condition is met, or the PR completed
-  1  needs you: a blocking policy was rejected, merge conflicts, the PR was
+  1  needs you: unresolved threads, a blocking policy was rejected, merge conflicts, the PR was
      abandoned, a reviewer rejected or is waiting for the author, or ADO stayed
      unreachable
   2  bad arguments, or the PR could not be read
@@ -62,11 +63,14 @@ def snapshot(pr_id, org, project):
     pr = az(["repos", "pr", "show", "--id", str(pr_id), *scope])
     policies = az(["repos", "pr", "policy", "list", "--id", str(pr_id), *scope])
     proj = project or pr["repository"]["project"]["name"]
-    threads = az([
+    response = az([
         "devops", "invoke", "--area", "git", "--resource", "pullRequestThreads",
         "--route-parameters", f"project={proj}", f"repositoryId={pr['repository']['id']}",
         f"pullRequestId={pr_id}", "--api-version", "7.1", *scope,
-    ]).get("value", [])
+    ])
+    threads = response.get("value") if isinstance(response, dict) else None
+    if not isinstance(threads, list) or response.get("count", len(threads)) != len(threads):
+        raise RuntimeError("cannot read PR threads")
     return pr, policies, threads
 
 
@@ -81,15 +85,13 @@ def summarize(pr, policies, threads):
         kind = cfg.get("type", {}).get("displayName", "")
         pol[f"{name}#{cfg.get('id')}"] = (p.get("status"), bool(cfg.get("isBlocking")), "reviewer" in kind.lower())
     comments = {}
-    active = 0
+    active = []
     for t in threads:
         if t.get("isDeleted"):
             continue
         human = [c for c in t.get("comments", []) if c.get("commentType") == "text" and not c.get("isDeleted")]
-        if not human:
-            continue
-        if t.get("status") == "active":
-            active += 1
+        if t.get("status") in ("active", "pending"):
+            active.append(str(t["id"]))
         for c in human:
             if c["author"]["id"] != author:
                 comments[f"{t['id']}/{c['id']}"] = f"{c['author']['displayName']}: {c.get('content', '')[:120]!r}"
@@ -128,6 +130,10 @@ def diff(prev, cur):
 
 
 def verdict(s, until):
+    if (until == "threads" or (until == "ready" and s["status"] == "active")) and s["active_threads"]:
+        return 1, "unresolved threads: " + ", ".join(s["active_threads"])
+    if until == "threads":
+        return 0, "no active or pending threads"
     if s["status"] == "completed":
         return 0, "PR completed"
     if s["status"] == "abandoned":
@@ -144,7 +150,7 @@ def verdict(s, until):
     if until == "ready":
         if any(v in (-5, -10) for v in s["votes"].values()):
             return 1, "a reviewer is waiting for the author or rejected"
-        if checks_green and s["active_threads"] == 0:
+        if checks_green:
             if approvals_done:
                 return 0, "ready: blocking policies approved, no active threads"
             return 0, "ready except required human approval"
@@ -156,7 +162,7 @@ def main():
     ap.add_argument("pr", type=int)
     ap.add_argument("--org")
     ap.add_argument("--project")
-    ap.add_argument("--until", choices=["ready", "green", "any-change"], default="ready")
+    ap.add_argument("--until", choices=["ready", "green", "threads", "any-change"], default="ready")
     ap.add_argument("--interval", type=int, default=60)
     a = ap.parse_args()
     org, project = a.org, a.project
