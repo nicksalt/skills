@@ -43,6 +43,7 @@ It does not authorize merging, enabling auto-merge or auto-complete, pushing to 
 Proof is evidence you observed yourself in this session. Use the most direct proof the change allows:
 
 - Reproduce the original failure, apply the fix, then watch the same reproduction pass.
+- For a refactor, capture current behaviour before you move any code (a characterization test, a snapshot, or recorded output), then show the same capture is unchanged after. Passing types and lint is not that proof.
 - Run the checks the repo's CI runs (typecheck, lint, tests).
 - A temporary test that fails before the fix and passes after is proof. Keep it as a permanent test only if it clears the repo's testing bar (with no bar, only if it guards a realistic user-facing regression that types, lint and existing tests miss); otherwise delete it before committing and record the run in the PR's Evidence.
 - **Anything a user can see gets visual proof:** UI changes, and changes that are not UI but alter what a user sees (a schema field that surfaces in a form, an API change that changes a screen). Run the app and capture before and after screenshots or a short recording, from fixtures or test data, never production data. Green mocked tests do not prove the user experience works.
