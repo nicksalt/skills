@@ -35,5 +35,4 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 8. Return to [SKILL.md](SKILL.md) at **Prove it**, working on the integration branch. Its review step runs `code-review` in author mode on the whole branch. The originating agent evaluates the private findings and owns the fixes and verification.
 
-
-If the user asked for the `workhorse` pattern, give implementer subagents the economical model it names.
+If the user named an economical model for the build, run the implementer subagents on it by [WORKHORSE.md](WORKHORSE.md).

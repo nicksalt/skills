@@ -14,6 +14,7 @@ Own the work from its current state to a PR that is ready to merge. By default, 
 3. **Size it.**
    - **One outcome that fits one session**: build it here (next section).
    - **A big chunk** (many steps that can run in parallel, or more than one context window of work): follow [BIG-WORK.md](BIG-WORK.md) to build on an integration branch with one implementer subagent per step, then come back for Prove onward.
+4. **If the user names a cheaper or different model to do the building** ("use Gemini as the implementer", "workhorse"), delegate the build by [WORKHORSE.md](WORKHORSE.md).
 
 ## Steps
 

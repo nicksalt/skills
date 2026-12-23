@@ -21,7 +21,8 @@ DRY=0
 
 RETIRED=(grill-me grill-with-docs to-spec to-tickets implement-spec improve-codebase-architecture
          diagnosing-bugs ask-matt setup-matt-pocock-skills t3-resume wizard
-         benchmark-checklist ketchup)
+         benchmark-checklist ketchup sharpen to-questionnaire figure-it-out wayfinder
+         codebase-design triage automate-me no-comments correct workhorse)
 
 run() { if (( DRY )); then echo "would: $*"; else "$@"; fi; }
 
