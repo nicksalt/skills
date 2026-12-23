@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
+**Asked how to stop a mistake that keeps coming back?** Follow [REPEAT-MISTAKES.md](REPEAT-MISTAKES.md) instead of the steps below: it changes the repo so the mistake can't be made again.
+
 ## Steps
 
 1. Call the Skill tool with `writing-for-agents` for the style guide to steering files.
@@ -22,7 +24,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
-4. Present these candidates to the user, in order of severity.
+4. Present these candidates to the user, in order of severity. Mark each mistake that has happened at least twice, and offer to fix it with [REPEAT-MISTAKES.md](REPEAT-MISTAKES.md).
 
 ## Reference
 

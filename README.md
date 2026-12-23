@@ -12,23 +12,18 @@ Start with [`docs/flows.md`](docs/flows.md) for how they chain, or run `/ask-nic
 |---|---|---|
 | Think | `grilling` | Interview a plan a round at a time; records glossary terms and ADRs as they settle |
 | | `domain-modeling` | Build `GLOSSARY.md` and ADRs |
-| | `codebase-design` | Deep-module vocabulary, plus Architect (sketch types first) and Scan (find deepening opportunities) modes |
-| | `explain` | How code works (How mode) or why it's that way (Why mode) |
-| | `/sharpen` | Make a task deeper, not bigger |
-| | `/teach`, `research`, `/to-questionnaire` | Learn it, research it, or hand a decision to someone else |
+| | `/teach`, `research` | Learn it, or research it |
 | Plan | `spec` | Write the conversation up as one ticket that owns the outcome |
-| | `/triage`, `/wayfinder`, `/figure-it-out` | Incoming issues; plans too big for one session; auditable playbooks for ambitious changes |
-| Build | `implement` | Ticket → proven, reviewed PR, ready to merge. "full send" also merges |
+| Build | `implement` | Ticket → proven, reviewed PR, ready to merge. "full send" also merges. Name a cheaper model and it does the building |
 | | `tdd`, `prototype`, `diagnose` | Test-first, throwaway prototypes, hard bugs |
-| | `/workhorse` | Hand implementation to cheaper models |
 | Prove | `verification` | Create or maintain a repo's `verify-<app>` skill |
-| | `blast-radius`, `/correct` | What a change breaks elsewhere; make repeat mistakes impossible |
+| | `blast-radius` | What a change breaks elsewhere |
 | Review | `code-review`, `/council` | Defect, spec and standards review with private author feedback. Multi-model review on request. |
 | PRs | `pr`, `babysit-pr`, `takeover` | File with before/after evidence; watch CI and bots; finish or modernize someone's PR |
-| Context | `/catch-up`, `/handoff`, `/wait-what`, `/retro` | Check this thread and outstanding decisions, write or resume a handoff; re-pitch; learn from a session |
+| Context | `/catch-up`, `/handoff`, `wait-what`, `/retro` | Check this thread and outstanding decisions; write or resume a handoff; re-pitch; learn from a session or make a repeat mistake impossible |
 | Meta | `writing-for-agents`, `/unslop`, `/setup`, `/ask-nick` | Write skills; cut AI tells; configure a repo; find the right skill |
 
-`trial/` holds skills on probation: `automate-me`, `no-comments`.
+`trial/` holds skills on probation: `explain` (how code works, or why it's that way).
 
 ## Install
 

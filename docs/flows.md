@@ -9,7 +9,6 @@ flowchart LR
   idea([Idea]) --> grill[grilling]
   grill -.->|in a repo| dm[domain-modeling]
   grill -.->|needs a runnable answer| proto[prototype]
-  grill -.->|task feels shallow| sharpen["/sharpen"]
   grill --> spec[spec]
   spec -->|one ticket| impl[implement]
   impl --> pr[pr]
@@ -19,7 +18,7 @@ flowchart LR
   gate -->|full send| merged([Merged])
   ready -.-> retro["/retro"]
   merged -.-> retro
-  retro -.->|repeat mistake| correct["/correct"]
+  retro -.->|repeat mistake| fix([Make it impossible])
 ```
 
 ## Inside `implement`
@@ -51,9 +50,6 @@ flowchart LR
   diag -->|fix going to PR| implp[implement: Prove onward]
   diag -->|standalone fix| check[Private code-review in author mode]
   diag -.->|not for now| spec[spec]
-  inbox([Issues / external PRs]) --> triage["/triage"] -->|agent-ready brief| impl[implement]
-  huge([Too big to plan in one go]) --> way["/wayfinder"]
-  huge --> fio["/figure-it-out"]
   theirs([Someone else's PR or thread]) --> take[takeover]
   take -.->|just rebase| mod[takeover: modernize mode]
   take --> pr[pr] --> bab[babysit-pr]
@@ -66,12 +62,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  q([A question about the code]) --> explain[explain]
+  q([A question about the code]) --> explain["explain (trial)"]
   explain -->|How mode| how[what it does now]
   explain -->|Why mode| why[what the record says]
-  design([Designing a module]) --> cd[codebase-design]
-  cd -->|Architect mode| sketch[types and signatures first]
-  cd -->|Scan mode| scan[HTML report of deepening candidates] --> grill[grilling]
   change([A risky diff]) --> blast[blast-radius]
   learn([I want to understand it]) --> teach["/teach"]
   facts([Need primary sources]) --> research[research]
@@ -86,9 +79,9 @@ The skills stay generic. Each repo tells them its specifics in `docs/agents/`, w
 
 | File | Read by | Says |
 |---|---|---|
-| `issue-tracker.md` | spec, triage, wayfinder, implement, code-review | GitHub, Azure DevOps, GitLab or local; how to create, link, block, close |
-| `triage-labels.md` | triage, spec | the label or tag for each triage role |
+| `issue-tracker.md` | spec, implement, code-review | GitHub, Azure DevOps, GitLab or local; how to create, link, block, close |
+| `triage-labels.md` | spec | the label or tag for each triage role |
 | `pull-requests.md` | pr, babysit-pr, implement | review policy, body limits, required sections, evidence mechanics |
-| `domain.md` | grilling, domain-modeling, codebase-design | where `GLOSSARY.md` and ADRs live |
+| `domain.md` | grilling, domain-modeling | where `GLOSSARY.md` and ADRs live |
 
 Project-only skills (`verify-*`, work-item helpers, meeting sweeps) live in the project's `.agents/skills/`, not here.

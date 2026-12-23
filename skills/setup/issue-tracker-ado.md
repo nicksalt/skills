@@ -39,11 +39,3 @@ Create one work item per outcome, as above, with the `ready-for-agent` tag (or t
 ## When a skill says "fetch the relevant ticket"
 
 Read it as in **Read** above, including its relations and discussion.
-
-## Wayfinding operations
-
-Used by `/wayfinder`. The **map** is a parent work item (an Epic or Feature tagged `wayfinder:map`); **child** tickets are its children, tagged `wayfinder:<type>`.
-
-- **Frontier query:** the map's open children with no open Predecessor and no assignee; first in backlog order wins.
-- **Claim:** assign the child to yourself and set it `Active`, as the session's first write.
-- **Resolve:** comment the answer, set it `Resolved`, then add a context pointer (gist + link) under the map's Decisions so far heading.

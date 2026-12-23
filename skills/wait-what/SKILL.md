@@ -1,7 +1,6 @@
 ---
 name: wait-what
-description: "Stop. That last message did not land: re-pitch it."
-disable-model-invocation: true
+description: "Re-pitch your last message in plain words, with the context it was missing. Use when the user is confused by something you said: 'I don't understand', 'what do you mean', 'wait, what?', 'eli5'."
 ---
 
-Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `GLOSSARY.md` (follow `GLOSSARY-MAP.md` to the right one if the repo has more than one).
+Your last message did not land. Re-pitch it: give a little context first, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `GLOSSARY.md` (follow `GLOSSARY-MAP.md` to the right one if the repo has more than one).

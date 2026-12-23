@@ -64,26 +64,6 @@
         "path": "skills/engineering/code-review"
       }
     ],
-    "codebase-design": [
-      {
-        "source": "matt",
-        "path": "skills/engineering/codebase-design"
-      },
-      {
-        "source": "matt",
-        "path": "skills/engineering/improve-codebase-architecture"
-      },
-      {
-        "source": "pstack",
-        "path": "pstack/skills/architect"
-      }
-    ],
-    "correct": [
-      {
-        "source": "pstack",
-        "path": "pstack/skills/correct"
-      }
-    ],
     "council": [
       {
         "source": "tstack",
@@ -100,22 +80,6 @@
       {
         "source": "matt",
         "path": "skills/engineering/domain-modeling"
-      }
-    ],
-    "explain": [
-      {
-        "source": "pstack",
-        "path": "pstack/skills/how"
-      },
-      {
-        "source": "pstack",
-        "path": "pstack/skills/why"
-      }
-    ],
-    "figure-it-out": [
-      {
-        "source": "pstack",
-        "path": "pstack/skills/figure-it-out"
       }
     ],
     "grilling": [
@@ -182,18 +146,16 @@
       {
         "source": "matt",
         "path": "skills/engineering/retro"
+      },
+      {
+        "source": "pstack",
+        "path": "pstack/skills/correct"
       }
     ],
     "setup": [
       {
         "source": "matt",
         "path": "skills/engineering/setup-matt-pocock-skills"
-      }
-    ],
-    "sharpen": [
-      {
-        "source": "pstack",
-        "path": "pstack/skills/sharpen"
       }
     ],
     "spec": [
@@ -228,18 +190,6 @@
         "path": "skills/productivity/teach"
       }
     ],
-    "to-questionnaire": [
-      {
-        "source": "matt",
-        "path": "skills/productivity/to-questionnaire"
-      }
-    ],
-    "triage": [
-      {
-        "source": "matt",
-        "path": "skills/engineering/triage"
-      }
-    ],
     "unslop": [
       {
         "source": "pstack",
@@ -262,13 +212,6 @@
         "path": "skills/productivity/wait-what"
       }
     ],
-    "wayfinder": [
-      {
-        "source": "matt",
-        "path": "skills/engineering/wayfinder"
-      }
-    ],
-    "workhorse": [],
     "writing-for-agents": [
       {
         "source": "matt",
@@ -285,20 +228,14 @@
         "path": "pstack/skills/ketchup"
       }
     ],
-    "trial/automate-me": [
+    "trial/explain": [
       {
         "source": "pstack",
-        "path": "pstack/skills/automate-me"
-      }
-    ],
-    "trial/no-comments": [
-      {
-        "source": "pstack",
-        "path": "pstack/skills/no-comments"
+        "path": "pstack/skills/how"
       },
       {
         "source": "pstack",
-        "path": "pstack/agents/comment-sicko.md"
+        "path": "pstack/skills/why"
       }
     ]
   },
@@ -306,7 +243,12 @@
     "$comment": "Upstream skills deliberately left out. The digest lists their changes in one line instead of a full review.",
     "matt": [
       "grill-me",
-      "wizard"
+      "wizard",
+      "codebase-design",
+      "improve-codebase-architecture",
+      "to-questionnaire",
+      "triage",
+      "wayfinder"
     ],
     "pstack": [
       "arena",
@@ -330,7 +272,13 @@
       "typescript-best-practices",
       "ketchup-video",
       "principle-*",
-      "benchmark-checklist"
+      "benchmark-checklist",
+      "architect",
+      "automate-me",
+      "comment-sicko",
+      "figure-it-out",
+      "no-comments",
+      "sharpen"
     ],
     "tstack": [
       "sol-loop"
