@@ -49,6 +49,8 @@ When the user uses a term that conflicts with the existing language in `GLOSSARY
 
 When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
 
+When a generic noun has two meanings in one context, name the concept that owns it. For example, use **Message Action** for an action on a message. If the meanings belong to separate contexts, keep the short name in each.
+
 ### Discuss concrete scenarios
 
 When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.

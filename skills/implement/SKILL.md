@@ -18,7 +18,7 @@ Own the work from its current state to a PR that is ready to merge. By default, 
 
 ## Steps
 
-1. **Build** with the smallest change that meets the goal. Fix the case that happened, not every case that could. Call the Skill tool with `tdd` at the seams the spec agreed. Run the typecheck and single test files often, and the full suite once at the end.
+1. **Build** with the smallest change that meets the goal. Fix the case that happened, not every case that could. Before you change behaviour, call the Skill tool with `tdd`. Run the typecheck and single test files often, and the full suite once at the end.
 2. **Prove it.** See Proof. If the repo has a `verify-*` skill for the service you touched, use it. When the change touches a shared contract (a schema, an API, a queue message, a shared type), run `blast-radius` too.
 3. **Review.** Commit, then run `code-review` in author mode on the branch. Reuse a diagnosis review of the same scope and revision. Evaluate the private report yourself. Fix confirmed issues and take useful in-scope simplifications. Commit fixes on top, re-prove changes and recheck the delta against the reviewed revision. Run `council` only if the user asked for it. Every review from here to the gate counts toward [Review rounds](#review-rounds).
 4. **File the PR** with the `pr` skill. Rebase onto the latest default branch first. Link the ticket the way the tracker doc says. Recheck any changed scope after rebasing. Keep the entire internal review between the reviewer and the originating agent. Never post it to the PR.
